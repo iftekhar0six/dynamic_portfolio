@@ -1,428 +1,181 @@
-
-import React from "react";
+import React from 'react';
 import {
   ArrowUpRight,
-  Github,
-  Layers3,
-  ShoppingBag,
-  MessagesSquare,
-  MessageCircle,
-  Newspaper,
   Calculator,
   Code2,
-} from "lucide-react";
+  ExternalLink,
+  Layers3,
+  MessageCircle,
+  MessagesSquare,
+  Newspaper,
+  ShoppingBag,
+} from 'lucide-react';
 
-const githubProfile = "https://github.com/iftekhar0six";
+const githubProfile = 'https://github.com/iftekhar0six';
 
-const projects = [
+const deployedProjects = [
   {
-    title: "Vehicle Management System",
-    description:
-      "Microservices-based internal management system for a motorcycle company — built modules for finance, sales, audit, and vendor management.",
-    tech: ["Node.js", "Prisma", "PostgreSQL", "React"],
-    category: "Web App",
-    icon: Layers3,
-    number: "01",
-    link: githubProfile,
+    title: 'Digital Vault',
+    subtitle: 'Personal document storage',
+    description: 'A web app for storing and organizing important bank documents, government documents, and other personal files.',
+    category: 'Personal project',
+    url: 'https://digital-vault-v1.vercel.app/',
+    number: '01',
   },
   {
-    title: "Agricultural Products E-commerce",
-    description:
-      "End-to-end e-commerce platform with admin panel and product management, optimized for inventory and performance.",
-    tech: ["Node.js", "PostgreSQL", "Prisma", "React"],
-    category: "E-commerce",
-    icon: ShoppingBag,
-    number: "02",
-    link: githubProfile,
+    title: 'E-Note',
+    subtitle: 'Study notes workspace',
+    description: 'A digital note-taking application designed to support studying, organizing notes, and personal learning.',
+    category: 'Study tool',
+    url: 'https://enote-v1.vercel.app/',
+    number: '02',
   },
   {
-    title: "Web Forum (KITE)",
-    description:
-      "University project enabling discussions and community interaction, featuring user authentication, replies, and moderation tools.",
-    tech: ["Node.js", "Express", "MongoDB", "React"],
-    category: "Full Stack",
-    icon: MessagesSquare,
-    number: "03",
-    link: githubProfile,
+    title: 'Healthcare Hospital',
+    subtitle: 'Hospital website template',
+    description: 'A sample hospital website template presenting a healthcare organization and its services.',
+    category: 'Website template',
+    url: 'https://healthcarehospitala1.vercel.app/',
+    number: '03',
   },
   {
-    title: "ChatHub",
-    description:
-      "Realtime chat web application with private messaging and online presence indicators using Socket.io.",
-    tech: ["Node.js", "Express", "Socket.io", "React"],
-    category: "Web App",
-    icon: MessageCircle,
-    number: "04",
-    link: githubProfile,
-  },
-  {
-    title: "News Web Application",
-    description:
-      "Dynamic news application fetching and rendering articles using public APIs and React hooks.",
-    tech: ["React", "APIs"],
-    category: "Frontend",
-    icon: Newspaper,
-    number: "05",
-    link: githubProfile,
-  },
-  {
-    title: "Calculator App",
-    description:
-      "Android calculator application with a clean interface and precise operations.",
-    tech: ["Java", "XML"],
-    category: "Mobile App",
-    icon: Calculator,
-    number: "06",
-    link: githubProfile,
+    title: 'Food Service',
+    subtitle: 'Tiffin service template',
+    description: 'A sample website template for a tiffin service, designed to present meal offerings and service information.',
+    category: 'Website template',
+    url: 'https://food-service-a1.vercel.app/',
+    number: '04',
   },
 ];
 
-const Projects: React.FC = () => {
-  return (
-    <section
-      id="projects"
-      className="
-        relative isolate overflow-hidden
-        scroll-mt-24
-        border-y border-stone-200/70
-        bg-stone-100/70 py-20
-        transition-colors duration-500
-        dark:border-white/[0.06]
-        dark:bg-[#0F1512]
-        sm:py-24 lg:py-28
-      "
-    >
-      {/* Background ambient lighting */}
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute -right-40 top-20 -z-10
-          h-96 w-96 rounded-full
-          bg-emerald-500/[0.06] blur-3xl
-          dark:bg-emerald-400/[0.05]
-        "
-      />
+const earlierProjects = [
+  {
+    title: 'Vehicle Management System',
+    description: 'Microservices-based internal management system for a motorcycle company — built modules for finance, sales, audit, and vendor management.',
+    tech: ['Node.js', 'Prisma', 'PostgreSQL', 'React'],
+    category: 'Web App',
+    icon: Layers3,
+  },
+  {
+    title: 'Agricultural Products E-commerce',
+    description: 'End-to-end e-commerce platform with admin panel and product management, optimized for inventory and performance.',
+    tech: ['Node.js', 'PostgreSQL', 'Prisma', 'React'],
+    category: 'E-commerce',
+    icon: ShoppingBag,
+  },
+  {
+    title: 'Web Forum (KITE)',
+    description: 'University project enabling discussions and community interaction, featuring user authentication, replies, and moderation tools.',
+    tech: ['Node.js', 'Express', 'MongoDB', 'React'],
+    category: 'Full Stack',
+    icon: MessagesSquare,
+  },
+  {
+    title: 'ChatHub',
+    description: 'Realtime chat web application with private messaging and online presence indicators using Socket.io.',
+    tech: ['Node.js', 'Express', 'Socket.io', 'React'],
+    category: 'Web App',
+    icon: MessageCircle,
+  },
+  {
+    title: 'News Web Application',
+    description: 'Dynamic news application fetching and rendering articles using public APIs and React hooks.',
+    tech: ['React', 'APIs'],
+    category: 'Frontend',
+    icon: Newspaper,
+  },
+  {
+    title: 'Calculator App',
+    description: 'Android calculator application with a clean interface and precise operations.',
+    tech: ['Java', 'XML'],
+    category: 'Mobile App',
+    icon: Calculator,
+  },
+];
 
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        {/* Section heading */}
-        <div className="mb-12 max-w-2xl sm:mb-16">
-          <div
-            className="
-              mb-4 inline-flex items-center gap-2
-              text-xs font-semibold uppercase
-              tracking-[0.22em]
-              text-emerald-800 dark:text-emerald-400
-            "
-          >
-            <span className="h-px w-8 bg-emerald-600 dark:bg-emerald-400" />
-            Selected work
-          </div>
-
-          <h2
-            className="
-              text-3xl font-bold tracking-tight
-              text-stone-900 dark:text-stone-100
-              sm:text-4xl lg:text-5xl
-            "
-          >
-            Featured{" "}
-            <span
-              className="
-                bg-gradient-to-r from-emerald-700 to-teal-500
-                bg-clip-text text-transparent
-                dark:from-emerald-300 dark:to-teal-300
-              "
-            >
-              Projects
-            </span>
-          </h2>
-
-          <p
-            className="
-              mt-4 max-w-xl text-sm leading-7
-              text-stone-600 dark:text-stone-400
-              sm:text-base sm:leading-8
-            "
-          >
-            A selection of applications and systems I've worked
-            on, covering full-stack development, backend
-            architecture, and user-focused interfaces.
-          </p>
-        </div>
-
-        {/* Project grid */}
-        <div
-          className="
-            grid grid-cols-1 gap-5
-            md:grid-cols-2
-            xl:grid-cols-3
-            lg:gap-6
-          "
-        >
-          {projects.map((project) => {
-            const Icon = project.icon;
-
-            return (
-              <article
-                key={project.title}
-                className="
-                  group relative flex h-full min-w-0
-                  flex-col overflow-hidden
-                  rounded-2xl
-                  border border-stone-200/80
-                  bg-white/85 p-5
-                  shadow-sm shadow-stone-900/[0.025]
-                  transition-all duration-300 ease-out
-                  hover:-translate-y-1
-                  hover:border-emerald-600/30
-                  hover:shadow-xl hover:shadow-stone-900/[0.05]
-                  dark:border-white/[0.08]
-                  dark:bg-[#151D18]/90
-                  dark:hover:border-emerald-400/25
-                  dark:hover:shadow-black/20
-                  sm:p-7
-                  motion-reduce:transform-none
-                  motion-reduce:transition-none
-                "
-              >
-                {/* Subtle grid texture */}
-                <div
-                  aria-hidden="true"
-                  className="
-                    pointer-events-none absolute inset-0
-                    opacity-[0.025] dark:opacity-[0.04]
-                    [background-image:linear-gradient(rgba(100,116,139,0.6)_1px,transparent_1px),linear-gradient(90deg,rgba(100,116,139,0.6)_1px,transparent_1px)]
-                    [background-size:28px_28px]
-                  "
-                />
-
-                {/* Decorative glow */}
-                <div
-                  aria-hidden="true"
-                  className="
-                    pointer-events-none absolute -right-16 -top-16
-                    h-40 w-40 rounded-full
-                    bg-emerald-500/[0.06] blur-3xl
-                    transition-colors duration-300
-                    group-hover:bg-emerald-500/[0.10]
-                  "
-                />
-
-                {/* Card header */}
-                <div className="relative mb-6 flex items-start justify-between gap-3">
-                  <div
-                    className="
-                      flex h-12 w-12 shrink-0 items-center
-                      justify-center rounded-xl
-                      border border-emerald-700/15
-                      bg-emerald-600/[0.07]
-                      text-emerald-800
-                      transition-all duration-300
-                      group-hover:border-emerald-600/30
-                      group-hover:bg-emerald-600/[0.11]
-                      dark:border-emerald-400/15
-                      dark:bg-emerald-400/[0.07]
-                      dark:text-emerald-300
-                    "
-                  >
-                    <Icon size={23} strokeWidth={1.7} aria-hidden="true" />
-                  </div>
-
-                  <span
-                    className="
-                      text-xs font-semibold tracking-[0.18em]
-                      text-stone-400 dark:text-stone-500
-                    "
-                  >
-                    {project.number}
-                  </span>
-                </div>
-
-                {/* Project details */}
-                <div className="relative flex flex-1 flex-col">
-                  <div className="mb-3">
-                    <span
-                      className="
-                        mb-3 inline-flex rounded-full
-                        border border-emerald-700/15
-                        bg-emerald-600/[0.06]
-                        px-3 py-1 text-[11px] font-semibold
-                        text-emerald-800
-                        dark:border-emerald-400/15
-                        dark:bg-emerald-400/[0.06]
-                        dark:text-emerald-300
-                      "
-                    >
-                      {project.category}
-                    </span>
-
-                    <h3
-                      className="
-                        text-lg font-bold leading-snug
-                        tracking-tight text-stone-900
-                        transition-colors duration-200
-                        group-hover:text-emerald-800
-                        dark:text-stone-100
-                        dark:group-hover:text-emerald-300
-                        sm:text-xl
-                      "
-                    >
-                      {project.title}
-                    </h3>
-                  </div>
-
-                  <p
-                    className="
-                      mb-6 flex-1 text-sm leading-7
-                      text-stone-600 dark:text-stone-400
-                    "
-                  >
-                    {project.description}
-                  </p>
-
-                  {/* Technology stack */}
-                  <div className="mb-6 flex flex-wrap gap-2">
-                    {project.tech.map((tech) => (
-                      <span
-                        key={tech}
-                        className="
-                          rounded-md border border-stone-200/80
-                          bg-stone-100/80 px-2.5 py-1.5
-                          text-xs font-medium
-                          text-stone-700
-                          dark:border-white/[0.08]
-                          dark:bg-white/[0.04]
-                          dark:text-stone-300
-                        "
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Footer action */}
-                  <div
-                    className="
-                      flex items-center justify-between gap-3
-                      border-t border-stone-200/80 pt-5
-                      dark:border-white/[0.08]
-                    "
-                  >
-                    <span
-                      className="
-                        inline-flex items-center gap-2
-                        text-xs font-medium
-                        text-stone-500 dark:text-stone-400
-                      "
-                    >
-                      <Code2
-                        size={15}
-                        className="text-emerald-700 dark:text-emerald-400"
-                        aria-hidden="true"
-                      />
-                      Project overview
-                    </span>
-
-                    {project.link && (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Visit GitHub for ${project.title}`}
-                        title="View GitHub profile"
-                        className="
-                          inline-flex h-10 w-10 shrink-0
-                          items-center justify-center
-                          rounded-xl
-                          border border-stone-200
-                          bg-stone-100/70
-                          text-stone-600
-                          transition-all duration-200
-                          hover:border-emerald-600/30
-                          hover:bg-emerald-600/[0.08]
-                          hover:text-emerald-800
-                          focus-visible:outline-none
-                          focus-visible:ring-2
-                          focus-visible:ring-emerald-500
-                          dark:border-white/10
-                          dark:bg-white/[0.04]
-                          dark:text-stone-300
-                          dark:hover:border-emerald-400/30
-                          dark:hover:text-emerald-300
-                        "
-                      >
-                        <Github size={18} aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-        {/* Bottom GitHub CTA */}
-        <div
-          className="
-            mt-12 flex flex-col items-center
-            justify-between gap-5
-            rounded-2xl border border-stone-200/80
-            bg-white/70 p-6
-            dark:border-white/[0.08]
-            dark:bg-[#151D18]/70
-            sm:flex-row sm:p-8
-          "
-        >
-          <div className="text-center sm:text-left">
-            <h3
-              className="
-                text-lg font-semibold
-                text-stone-900 dark:text-stone-100
-              "
-            >
-              Explore more of my work
-            </h3>
-
-            <p
-              className="
-                mt-2 text-sm leading-6
-                text-stone-600 dark:text-stone-400
-              "
-            >
-              Visit my GitHub profile to explore repositories
-              and development projects.
-            </p>
-          </div>
-
-          <a
-            href={githubProfile}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="
-              inline-flex min-h-12 w-full shrink-0
-              items-center justify-center gap-2
-              rounded-xl bg-emerald-700 px-5 py-3
-              text-sm font-semibold text-white
-              transition-all duration-300
-              hover:-translate-y-0.5
-              hover:bg-emerald-600
-              focus-visible:outline-none
-              focus-visible:ring-2
-              focus-visible:ring-emerald-500
-              dark:bg-emerald-400 dark:text-[#07130D]
-              dark:hover:bg-emerald-300
-              sm:w-auto
-              motion-reduce:transform-none
-            "
-          >
-            <Github size={18} aria-hidden="true" />
-            View GitHub
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-        </div>
+const Projects: React.FC = () => (
+  <section id="projects" className="section-block scroll-mt-24">
+    <div className="section-container">
+      <div className="section-heading">
+        <p className="eyebrow">04 / Selected work</p>
+        <h2 className="section-title">Projects <span className="text-[rgb(var(--color-accent))]">&amp; builds</span></h2>
+        <p className="section-copy">A selection of applications and systems I've worked on, covering full-stack development, backend architecture, and user-focused interfaces.</p>
       </div>
-    </section>
-  );
-};
+
+      <div className="mb-7 flex items-end justify-between gap-4">
+        <div>
+          <p className="text-[10px] font-semibold uppercase tracking-[.2em] text-[rgb(var(--color-accent))]">Live deployments</p>
+          <h3 className="mt-2 text-xl font-semibold tracking-tight">Recently built</h3>
+        </div>
+        <span className="hidden text-xs text-[rgb(var(--color-muted))] sm:block">04 projects · Open live site ↗</span>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        {deployedProjects.map((project) => (
+          <article key={project.title} className="project-card group relative flex min-h-[255px] flex-col rounded-2xl border border-[rgb(var(--color-border))] bg-[rgb(var(--color-surface)/.55)] p-5 transition-all duration-200 hover:-translate-y-1 hover:border-[rgb(var(--color-accent)/.55)] sm:p-7">
+            <div className="mb-7 flex items-start justify-between gap-4">
+              <span className="text-[11px] font-semibold tracking-[.16em] text-[rgb(var(--color-muted))]">{project.number} / 04</span>
+              <span className="rounded-full bg-[rgb(var(--color-accent)/.08)] px-3 py-1.5 text-[10px] font-medium text-[rgb(var(--color-accent))]">{project.category}</span>
+            </div>
+            <div className="mb-2">
+              <h4 className="text-xl font-semibold tracking-tight">{project.title}</h4>
+              <p className="mt-1 text-xs font-medium text-[rgb(var(--color-accent))]">{project.subtitle}</p>
+            </div>
+            <p className="max-w-lg text-sm leading-7 text-[rgb(var(--color-muted))]">{project.description}</p>
+            <div className="mt-auto flex items-center justify-between gap-3 border-t border-[rgb(var(--color-border))] pt-4">
+              <span className="text-xs text-[rgb(var(--color-muted))]">Live preview</span>
+              <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} live website`} className="inline-flex items-center gap-2 text-xs font-semibold text-[rgb(var(--color-accent))] transition-all hover:gap-3">
+                Visit website <ExternalLink size={14} aria-hidden="true" />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="mb-7 mt-16 flex items-end justify-between gap-4">
+        <div>
+          <p className="text-[10px] font-semibold uppercase tracking-[.2em] text-[rgb(var(--color-accent))]">Earlier work</p>
+          <h3 className="mt-2 text-xl font-semibold tracking-tight">Other projects</h3>
+        </div>
+        <span className="hidden text-xs text-[rgb(var(--color-muted))] sm:block">Selected academic and development work</span>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {earlierProjects.map((project, index) => {
+          const Icon = project.icon;
+          return (
+            <article key={project.title} className="project-card flex h-full min-w-0 flex-col rounded-xl border border-[rgb(var(--color-border))] p-5 transition-all hover:border-[rgb(var(--color-accent)/.5)] sm:p-6">
+              <div className="mb-5 flex items-center justify-between">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[rgb(var(--color-surface))] text-[rgb(var(--color-accent))]"><Icon size={18} aria-hidden="true" /></span>
+                <span className="text-[10px] font-semibold tracking-[.16em] text-[rgb(var(--color-muted))]">{String(index + 5).padStart(2, '0')}</span>
+              </div>
+              <div className="mb-2 flex flex-wrap items-center gap-2">
+                <h4 className="text-base font-semibold tracking-tight">{project.title}</h4>
+                <span className="rounded-full bg-[rgb(var(--color-background))] px-2.5 py-1 text-[10px] text-[rgb(var(--color-muted))]">{project.category}</span>
+              </div>
+              <p className="mb-5 flex-1 text-xs leading-6 text-[rgb(var(--color-muted))]">{project.description}</p>
+              <div className="mb-5 flex flex-wrap gap-1.5">
+                {project.tech.map((tech) => <span key={tech} className="rounded-md border border-[rgb(var(--color-border))] px-2 py-1 text-[10px] text-[rgb(var(--color-muted))]">{tech}</span>)}
+              </div>
+              <a href={githubProfile} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-between border-t border-[rgb(var(--color-border))] pt-4 text-xs font-medium text-[rgb(var(--color-muted))] transition-colors hover:text-[rgb(var(--color-accent))]">
+                Project overview <span className="inline-flex items-center gap-1">GitHub <ArrowUpRight size={13} aria-hidden="true" /></span>
+              </a>
+            </article>
+          );
+        })}
+      </div>
+
+      <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl bg-[rgb(var(--color-surface))] p-5 sm:flex-row sm:items-center sm:p-7">
+        <div>
+          <h3 className="text-base font-semibold">Explore more of my work</h3>
+          <p className="mt-1 text-sm text-[rgb(var(--color-muted))]">Visit my GitHub profile to explore repositories and development projects.</p>
+        </div>
+        <a href={githubProfile} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[rgb(var(--color-text))] px-5 py-3 text-xs font-semibold text-[rgb(var(--color-background))] transition-opacity hover:opacity-80">
+          <Code2 size={15} aria-hidden="true" /> View GitHub <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </section>
+);
 
 export default Projects;
