@@ -25,7 +25,7 @@ npm run preview
 - Contact details: `src/components/Footer.tsx`
 - Theme tokens, layout, texture, animation and responsive breakpoints: `src/index.css`
 
-The résumé PDF and supplied portrait assets are stored in `public/`. The site uses a fixed dark theme, responsive navigation, selected scroll-reveal transitions, restrained hover states, a subtle animated marquee, and reduced-motion support. On wide desktop screens, the selected-project gallery is pinned and moves horizontally in response to vertical scrolling. Tablets and phones use standard document flow with each project image above its separate text panel, preventing overlap and preserving touch-friendly navigation.
+The résumé PDF and supplied portrait assets are stored in `public/`. The site uses a fixed dark theme, responsive navigation, selected scroll-reveal transitions, restrained hover states, a desktop-only cursor-chase ring with an expanding interactive state, a subtle animated marquee, and reduced-motion support. The cursor follower is disabled on touch/coarse pointers and for users who prefer reduced motion; native text-entry cursors remain available. On wide desktop screens, the selected-project gallery is pinned and moves horizontally in response to vertical scrolling. Tablets and phones use standard document flow with each project image above its separate text panel, preventing overlap and preserving touch-friendly navigation.
 
 The desktop project rail uses `overflow: clip` on its outer section so the sticky viewport remains attached to the page scrollport. Its section height is measured as the sticky viewport height plus the exact horizontal travel distance; this prevents the gallery from scrolling away vertically and leaving an oversized blank area.
 

@@ -4,6 +4,7 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
+import CursorFollower from './components/CursorFollower';
 import Footer from './components/Footer';
 
 const App: React.FC = () => {
@@ -55,7 +56,8 @@ const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="site-shell">
+    <>
+      <div className="site-shell">
       <div className="reading-progress" aria-hidden="true"><span /></div>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Navigation />
@@ -75,7 +77,9 @@ const App: React.FC = () => {
         <Experience />
         <Footer />
       </main>
-    </div>
+      </div>
+      <CursorFollower />
+    </>
   );
 };
 
