@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { Badge, Button } from '@fluentui/react-components';
 import {
   ArrowUpRight,
   Calculator,
@@ -259,11 +260,11 @@ const Projects: React.FC = () => {
                     </div>
                   </a>
                   <div className="project-card-content">
-                    <div className="project-card-meta"><span>{project.category}</span>{project.feature && <span className="feature-tag">{project.feature}</span>}</div>
+                    <div className="project-card-meta"><Badge appearance="outline" color="subtle" size="small" className="fluent-project-badge">{project.category}</Badge>{project.feature && <Badge appearance="filled" color="danger" size="small" className="fluent-feature-badge">{project.feature}</Badge>}</div>
                     <div className="project-title-row"><h3>{project.title}</h3><span>{project.number}</span></div>
                     <p className="project-subtitle">{project.subtitle}</p>
                     <p className="project-description">{project.description}</p>
-                    <a className="text-link" href={project.url} target="_blank" rel="noopener noreferrer">Visit live project <ExternalLink size={14} aria-hidden="true" /></a>
+                    <Button as="a" href={project.url} target="_blank" rel="noopener noreferrer" appearance="subtle" className="fluent-project-link" icon={<ExternalLink size={14} aria-hidden="true" />} iconPosition="after">Visit live project</Button>
                     <span className="project-content-foot">INDEPENDENT BUILD / {project.number}</span>
                   </div>
                 </article>
