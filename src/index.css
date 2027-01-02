@@ -784,3 +784,82 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
   outline: 2px solid var(--accent-yellow);
   outline-offset: 4px;
 }
+
+
+/* Fluent UI v9 — portfolio-specific component treatment. */
+.hero-availability-badge,
+.fluent-project-badge,
+.fluent-feature-badge,
+.fluent-skill-badge {
+  border-radius: 2px;
+  font-family: var(--mono);
+  letter-spacing: .04em;
+}
+.fluent-project-badge {
+  min-height: 22px;
+  padding: 3px 8px;
+  border-color: var(--line-strong);
+  background: transparent;
+  color: #c4c3bd;
+  font-size: 8px;
+}
+.fluent-feature-badge {
+  min-height: 22px;
+  padding: 3px 8px;
+  border: 1px solid rgba(231, 71, 60, .45);
+  background: rgba(231, 71, 60, .12);
+  color: #ff8b80;
+  font-size: 8px;
+}
+.fluent-skill-badge {
+  min-height: 20px;
+  padding: 3px 7px;
+  border-color: rgba(245, 245, 240, .2);
+  background: rgba(245, 245, 240, .025);
+  color: #c5c4bd;
+  font-size: 7px;
+}
+.fluent-project-link {
+  width: fit-content;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--accent-yellow) !important;
+  font-family: var(--body);
+  font-size: 10px;
+  font-weight: 700;
+}
+.fluent-project-link:hover {
+  background: transparent !important;
+  color: var(--accent-white) !important;
+}
+.fluent-project-link .fui-Button__icon {
+  margin-inline-start: 8px;
+  color: var(--accent-red);
+}
+.ability-chip-list .fluent-skill-badge { margin: 0; }
+.section-index-row span:first-child::before {
+  display: inline-block;
+  width: 15px;
+  height: 2px;
+  margin: 0 9px 2px 0;
+  background: var(--accent-red);
+  content: '';
+}
+.marquee-group i:nth-of-type(3n) { color: var(--accent-red); }
+.ability-card:nth-child(2) { border-top-color: var(--accent-red); }
+.project-card-content { position: relative; }
+.project-card-content::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 42px;
+  background: var(--accent-red);
+  content: '';
+}
+.education-heading > svg { color: var(--accent-red); }
+.footer-overline span:first-child { color: var(--accent-red); }
