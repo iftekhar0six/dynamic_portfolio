@@ -1,4 +1,5 @@
 import React from 'react';
+import { Badge } from '@fluentui/react-components';
 import {
   Braces,
   Database,
@@ -84,7 +85,7 @@ const About: React.FC = () => (
               <div className="ability-card-top"><span>{group.number} / CAPABILITY</span><Icon size={22} strokeWidth={1.7} aria-hidden="true" /></div>
               <h4>{group.title}</h4>
               <p>{group.note}</p>
-              <div className="ability-chip-list">{group.items.map((item) => <span key={item}>{item}</span>)}</div>
+              <div className="ability-chip-list">{group.items.map((item) => <Badge key={item} appearance="outline" color="subtle" size="small" className="fluent-skill-badge">{item}</Badge>)}</div>
               <span className="ability-card-mark" aria-hidden="true">{group.number}</span>
             </article>
           );
