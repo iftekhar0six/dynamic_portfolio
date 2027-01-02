@@ -745,3 +745,42 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
 .footer-big-star,
 .ability-scribble { color: var(--accent-red); }
 .site-shell::after { opacity: .17; }
+
+
+/* Fluent UI v9 components tuned to the portfolio identity. */
+.hero-availability-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--lime);
+  font: 8px var(--mono);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.hero-availability-badge .availability-dot { flex: 0 0 6px; }
+.hero-actions .fluent-primary-button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--lime);
+  border-radius: 0;
+  background: var(--lime);
+  color: #080808;
+  font-family: var(--body);
+  font-size: 10px;
+  font-weight: 700;
+  transition: color .25s ease, background .25s ease, border-color .25s ease, transform .25s ease;
+}
+.hero-actions .fluent-primary-button:hover {
+  transform: translateY(-3px);
+  border-color: var(--lime);
+  background: transparent;
+  color: var(--lime);
+}
+.hero-actions .fluent-primary-button:focus-visible {
+  outline: 2px solid var(--accent-yellow);
+  outline-offset: 4px;
+}
