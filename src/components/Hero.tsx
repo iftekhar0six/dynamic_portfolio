@@ -1,4 +1,5 @@
 import React from 'react';
+import { Badge, Button } from '@fluentui/react-components';
 import { ArrowDown, ArrowUpRight, Download, Github, Linkedin, Mail, MapPin } from 'lucide-react';
 
 const Hero: React.FC = () => (
@@ -6,8 +7,8 @@ const Hero: React.FC = () => (
     <div className="hero-grain" aria-hidden="true" />
     <div className="page-container hero-container">
       <div className="hero-topline">
-        <span><i className="availability-dot" /> AVAILABLE FOR MEANINGFUL BUILDS</span>
-        <span>PORTFOLIO / 2026</span>
+        <Badge className="hero-availability-badge" appearance="outline" color="brand" size="small"><i className="availability-dot" /> AVAILABLE FOR MEANINGFUL BUILDS</Badge>
+        <span>PORTFOLIO / 2027</span>
       </div>
 
       <div className="hero-main">
@@ -22,7 +23,7 @@ const Hero: React.FC = () => (
           <p className="hero-summary-copy">From backend architecture and APIs to thoughtful interfaces, I turn complex workflows into <strong>useful digital products.</strong></p>
           <div className="hero-location"><MapPin size={14} aria-hidden="true" /> Ahmedabad, Gujarat, India</div>
           <div className="hero-actions">
-            <a href="#projects" className="button button-primary">Explore my work <ArrowDown size={16} aria-hidden="true" /></a>
+            <Button as="a" href="#projects" className="fluent-primary-button" appearance="primary" icon={<ArrowDown size={16} aria-hidden="true" />} iconPosition="after">Explore my work</Button>
             <a href="/Iftekhar_Ansari_WebDeveloper_Resume.pdf" download className="button button-quiet"><Download size={15} aria-hidden="true" /> Download résumé</a>
           </div>
           <div className="hero-socials">
